@@ -118,6 +118,16 @@ function init() {
         mouse.y = e.clientY;
     });
 
+    // Phones: the firefly follows the finger
+    const followTouch = (e) => {
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        mouse.x = t.clientX;
+        mouse.y = t.clientY;
+    };
+    window.addEventListener('touchstart', followTouch, { passive: true });
+    window.addEventListener('touchmove', followTouch, { passive: true });
+
     // Spawn hearts
     const act1Mask = acts[1].querySelector('.masked-layer');
     for (let i = 0; i < CONFIG.heartCount; i++) {
@@ -197,12 +207,17 @@ function setupAct1() {
         const jitterX = (Math.random() - 0.5) * 50;
         const jitterY = (Math.random() - 0.5) * 50;
 
+        // Keep the button on screen on narrow phones
+        const maxX = Math.max(0, window.innerWidth / 2 - btnNo.offsetWidth / 2 - 12);
+        let moveX = pic.x + jitterX;
+        moveX = Math.max(-maxX, Math.min(maxX, moveX));
+
         btnNo.style.position = 'absolute'; // Ensure it can move freely relative to parent
         // Note: It's in a flex container, so transform is better, but transform is relative to original spot.
         // The original spot is next to YES.
         
         btnNo.style.transition = "transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
-        btnNo.style.transform = `translate(${pic.x + jitterX}px, ${pic.y + jitterY}px)`;
+        btnNo.style.transform = `translate(${moveX}px, ${pic.y + jitterY}px)`;
         
         noClickAttempts++;
         if (noClickAttempts === 3) {
@@ -214,6 +229,12 @@ function setupAct1() {
     };
 
     btnNo.addEventListener('mouseover', runaway);
+
+    // Phones have no hover: dodge on touch, once per tap
+    btnNo.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        runaway(e);
+    }, { passive: false });
 }
 
 function playMusic() {
@@ -547,7 +568,9 @@ function celebrate() {
     // Firefly colors: yellow, gold, soft white
     const colors = ['#FFD700', '#FFFACD', '#FFFFFF', '#FFEC8B'];
     
-    for (let i = 0; i < 400; i++) { // Even more fireflies
+    // Fewer fireflies on small screens so phones stay smooth
+    const particleCount = (window.innerWidth <= 700 || window.innerHeight <= 500) ? 220 : 400;
+    for (let i = 0; i < particleCount; i++) { // Even more fireflies
         particles.push({
             x: canvas.width / 2,
             y: canvas.height / 2,
