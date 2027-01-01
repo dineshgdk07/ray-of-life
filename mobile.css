@@ -1,0 +1,237 @@
+/*
+ * PHONES AND SMALL SCREENS
+ * Loaded after style.css. Every rule sits inside a media query, so a
+ * desktop-sized window looks exactly as before.
+ */
+
+/* Portrait phones and narrow windows */
+@media (max-width: 700px) {
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  @supports (height: 100dvh) {
+    html,
+    body {
+      height: 100dvh; /* follows the phone's address bar */
+    }
+  }
+
+  button {
+    touch-action: manipulation; /* no double-tap zoom on buttons */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ACT 1 */
+  #act1-headline {
+    font-size: clamp(2.2rem, 10.5vw, 3.5rem);
+    margin-bottom: 2rem;
+  }
+
+  .button-group {
+    gap: 1.25rem;
+  }
+
+  .btn {
+    padding: 12px 26px;
+  }
+
+  .hidden-msg {
+    padding: 0 1rem;
+  }
+
+  /* ACT 2: the open book becomes one tall page with the title on top */
+  .book {
+    flex-direction: column;
+    width: 92vw;
+    max-width: 92vw;
+    height: 82vh;
+    height: 82dvh;
+    max-height: 82dvh;
+  }
+
+  .left-page {
+    flex: 0 0 auto;
+    padding: 18px 12px 10px;
+    background: linear-gradient(to bottom, #e3d5c5 0%, #fdfbf7 70%);
+    border-radius: 5px 5px 0 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .left-page .page-content {
+    height: auto;
+  }
+
+  .book-title {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+    margin: 0;
+  }
+
+  .divider {
+    font-size: 1.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .right-page {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 20px 14px;
+    background: linear-gradient(to top, #e3d5c5 0%, #fdfbf7 20%);
+    border-radius: 0 0 5px 5px;
+  }
+
+  .poem-section {
+    width: 94%;
+    font-size: clamp(1.15rem, 5.2vw, 1.5rem);
+    line-height: 1.55;
+  }
+
+  .poem-section p {
+    margin: 0.4em 0;
+  }
+
+  .btn-minimal {
+    font-size: 1.4rem;
+  }
+
+  /* ACT 3: keep the question inside the screen */
+  .final-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+    gap: 1rem;
+  }
+
+  .final-text {
+    font-size: clamp(1.45rem, 7vw, 1.8rem);
+  }
+
+  .buttons-final {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-gold {
+    padding: 14px 38px;
+  }
+
+  /* "And just like that," is written inline at 3rem */
+  .final-container h1 {
+    font-size: clamp(2.2rem, 10vw, 3rem) !important;
+  }
+
+  /* SOUND NOTE: full width along the bottom, clear of the home bar */
+  .sound-warning {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+}
+
+/* Phones turned sideways (short screens) */
+@media (max-height: 500px) {
+  button {
+    touch-action: manipulation;
+  }
+
+  #act1-headline {
+    font-size: clamp(1.8rem, 9vh, 3rem);
+    margin-bottom: 1rem;
+  }
+
+  .relative-group {
+    height: 52px;
+  }
+
+  .hidden-msg {
+    margin-top: 1rem;
+  }
+
+  .book {
+    height: 90vh;
+    height: 90dvh;
+    max-height: 90dvh;
+  }
+
+  .book-title {
+    font-size: 2rem;
+  }
+
+  .right-page {
+    padding: 14px 16px;
+  }
+
+  .poem-section {
+    width: 88%;
+    font-size: clamp(1rem, 4.8vh, 1.4rem);
+    line-height: 1.4;
+  }
+
+  .poem-section p {
+    margin: 0.2em 0;
+  }
+
+  .final-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+    gap: 0.4rem;
+  }
+
+  .final-text {
+    font-size: clamp(1.15rem, 6.5vh, 1.7rem);
+  }
+
+  .buttons-final {
+    margin-top: 0.75rem;
+    gap: 1.5rem;
+  }
+
+  .btn-gold {
+    padding: 12px 34px;
+  }
+
+  .final-container h1 {
+    font-size: clamp(1.8rem, 11vh, 3rem) !important;
+    margin-top: 10vh !important;
+  }
+
+  .sound-warning {
+    bottom: 8px;
+    right: 8px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Small phones turned sideways: keep the two-page book side by side */
+@media (max-width: 700px) and (max-height: 500px) {
+  .book {
+    flex-direction: row;
+  }
+
+  .left-page {
+    flex: 0 0 30%;
+    padding: 0 8px;
+    background: linear-gradient(to right, #e3d5c5 0%, #fdfbf7 20%);
+    border-radius: 5px 0 0 5px;
+    border-bottom: none;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .book-title {
+    font-size: 1.5rem;
+  }
+
+  .right-page {
+    background: linear-gradient(to left, #e3d5c5 0%, #fdfbf7 20%);
+    border-radius: 0 5px 5px 0;
+  }
+}
